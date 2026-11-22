@@ -1,0 +1,11 @@
+D:\My Projects\Code Generator\CodeGenerator_Engine\bin\Debug\net10.0\CodeGenerator_Engine.deps.json
+D:\My Projects\Code Generator\CodeGenerator_Engine\bin\Debug\net10.0\CodeGenerator_Engine.dll
+D:\My Projects\Code Generator\CodeGenerator_Engine\bin\Debug\net10.0\CodeGenerator_Engine.pdb
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.AssemblyInfoInputs.cache
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.AssemblyInfo.cs
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.csproj.CoreCompileInputs.cache
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.dll
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\refint\CodeGenerator_Engine.dll
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\CodeGenerator_Engine.pdb
+D:\My Projects\Code Generator\CodeGenerator_Engine\obj\Debug\net10.0\ref\CodeGenerator_Engine.dll

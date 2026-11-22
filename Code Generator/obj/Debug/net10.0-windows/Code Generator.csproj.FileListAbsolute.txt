@@ -1,0 +1,20 @@
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\Code Generator.exe
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\Code Generator.deps.json
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\Code Generator.runtimeconfig.json
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\Code Generator.dll
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\Code Generator.pdb
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\CodeGenerator_Engine.dll
+D:\My Projects\Code Generator\Code Generator\bin\Debug\net10.0-windows\CodeGenerator_Engine.pdb
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.csproj.AssemblyReference.cache
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code_Generator.frmMainScreen.resources
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.csproj.GenerateResource.cache
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.AssemblyInfoInputs.cache
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.AssemblyInfo.cs
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.csproj.CoreCompileInputs.cache
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Gen.0C0DDA72.Up2Date
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.dll
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\refint\Code Generator.dll
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.pdb
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\Code Generator.genruntimeconfig.cache
+D:\My Projects\Code Generator\Code Generator\obj\Debug\net10.0-windows\ref\Code Generator.dll

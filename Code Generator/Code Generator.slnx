@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CodeGenerator_Engine/CodeGenerator_Engine.csproj" />
+  <Project Path="Code Generator.csproj" Id="11a2cc50-0482-4310-a2d4-d8442271c4e1" />
+</Solution>
