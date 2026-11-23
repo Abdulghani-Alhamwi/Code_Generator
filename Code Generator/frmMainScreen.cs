@@ -11,38 +11,46 @@ namespace Code_Generator
 
         private void btnCreateSolution_Click(object sender, EventArgs e)
         {
-            if (svgSolutionOutPutDirectory.ShowDialog() == DialogResult.OK)
-            {
-                FileInfo fileInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
+            //if (svgSolutionOutPutDirectory.ShowDialog() == DialogResult.OK)
+            //{
+            //    FileInfo fileInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
 
-                if (clsTableSchemaHandler.CreateSolution(fileInfo.Name
-                    , clsTableSchemaHandler.enSolutionExtension.sln, fileInfo.DirectoryName))
-                    this.BackColor = Color.DarkGreen;
-            }
+            //    if (clsTableSchemaHandler.CreateSolution(fileInfo.Name
+            //        , clsTableSchemaHandler.enSolutionExtension.sln, fileInfo.DirectoryName))
+            //        this.BackColor = Color.DarkGreen;
+            //}
         }
 
         private void btnCreateClassLibraryProject_Click(object sender, EventArgs e)
         {
-            svgSolutionOutPutDirectory.Title = "Choose existing solution path";
-            if (svgSolutionOutPutDirectory.ShowDialog() != DialogResult.OK)
-                return;
-
-            FileInfo ExistedSolutionPathInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
-
-            svgSolutionOutPutDirectory.Title = "Choose clas library";
+            svgSolutionOutPutDirectory.Title = "Choose business class library project name and directory";
 
             if (svgSolutionOutPutDirectory.ShowDialog() != DialogResult.OK)
                 return;
 
             FileInfo NewClassLibrayPathInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
 
-            if (clsTableSchemaHandler.CreateClassLibraryProject(NewClassLibrayPathInfo.Name, ExistedSolutionPathInfo.Name
-                , clsTableSchemaHandler.enDotNetVersion.Net10_0
+            if (clsTableSchemaHandler.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name,clsTableSchemaHandler.enDotNetVersion.Net10_0
                 , NewClassLibrayPathInfo.DirectoryName))
 
-                btnCreateClassLibraryProject.BackColor = Color.DarkGreen;
+                btnGenerate.BackColor = Color.DarkGreen;
             else
-                btnCreateClassLibraryProject.BackColor = Color.DarkRed;
+                btnGenerate.BackColor = Color.DarkRed;
+
+
+            svgSolutionOutPutDirectory.Title = "Choose Data Access class library project name and directory";
+
+            if (svgSolutionOutPutDirectory.ShowDialog() != DialogResult.OK)
+                return;
+
+            NewClassLibrayPathInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
+
+            if (clsTableSchemaHandler.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name, clsTableSchemaHandler.enDotNetVersion.Net10_0
+                , NewClassLibrayPathInfo.DirectoryName))
+
+                this.BackColor = Color.DarkGreen;
+            else
+                this.BackColor = Color.DarkRed;
         }
     }
 }
