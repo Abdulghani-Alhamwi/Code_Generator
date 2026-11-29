@@ -16,9 +16,3 @@ D:\My Projects\DVLD\Project DVLD My Solution\DVLD\Utility Library\obj\Debug\Util
 D:\My Projects\DVLD\Project DVLD My Solution\DVLD\Utility Library\obj\Debug\Utility Library.csproj.CoreCompileInputs.cache
 D:\My Projects\DVLD\Project DVLD My Solution\DVLD\Utility Library\obj\Debug\Utility Library.dll
 D:\My Projects\DVLD\Project DVLD My Solution\DVLD\Utility Library\obj\Debug\Utility Library.pdb
-D:\My Projects\DVLD\DVLD\Utility Library\bin\Debug\Utility Library.dll
-D:\My Projects\DVLD\DVLD\Utility Library\bin\Debug\Utility Library.pdb
-D:\My Projects\DVLD\DVLD\Utility Library\obj\Debug\Utility Library.csproj.AssemblyReference.cache
-D:\My Projects\DVLD\DVLD\Utility Library\obj\Debug\Utility Library.csproj.CoreCompileInputs.cache
-D:\My Projects\DVLD\DVLD\Utility Library\obj\Debug\Utility Library.dll
-D:\My Projects\DVLD\DVLD\Utility Library\obj\Debug\Utility Library.pdb

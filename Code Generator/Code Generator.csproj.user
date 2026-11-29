@@ -4,5 +4,8 @@
     <Compile Update="frmMainScreen.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="frmTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

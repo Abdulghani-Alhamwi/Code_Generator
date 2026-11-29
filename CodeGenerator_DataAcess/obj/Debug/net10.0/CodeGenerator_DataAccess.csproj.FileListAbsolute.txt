@@ -1,0 +1,13 @@
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.csproj.AssemblyReference.cache
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.AssemblyInfoInputs.cache
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.AssemblyInfo.cs
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.csproj.CoreCompileInputs.cache
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.sourcelink.json
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\bin\Debug\net10.0\CodeGenerator_DataAccess.deps.json
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\bin\Debug\net10.0\CodeGenerator_DataAccess.dll
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\bin\Debug\net10.0\CodeGenerator_DataAccess.pdb
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.dll
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\refint\CodeGenerator_DataAccess.dll
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\CodeGenerator_DataAccess.pdb
+D:\My Projects\Code Generator\CodeGenerator_DataAcess\obj\Debug\net10.0\ref\CodeGenerator_DataAccess.dll
