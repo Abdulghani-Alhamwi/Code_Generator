@@ -2,6 +2,7 @@
 using CodeGenerator_Engine;
 using System;
 using System.Data;
+using System.Diagnostics;
 using Utility_Library;
 
 namespace Code_Generator
@@ -158,7 +159,8 @@ namespace Code_Generator
             }
         }
 
-        private bool GenerateLayers()
+        private clsCodeGenerationManager _CodeGenerator;
+        private async Task<bool> GenerateLayers()
         {
             sfdDataAccessLayer.Title = "Choose Data Access class library project name and directory";
 
@@ -174,22 +176,33 @@ namespace Code_Generator
 
             clsCodeGenerationManager.enDatabaseEngine DatabaseEngine = (cbDatabaseEngines.SelectedItem?.ToString() == "SQL Server") ? clsCodeGenerationManager.enDatabaseEngine.SQLServer : clsCodeGenerationManager.enDatabaseEngine.SQLite;
 
-            clsCodeGenerationManager CodeGenerator = new clsCodeGenerationManager(sfdDataAccessLayer.FileName, sfdBusinessLayer.FileName
+            _CodeGenerator = new clsCodeGenerationManager(sfdDataAccessLayer.FileName, sfdBusinessLayer.FileName
                 , clsVisualStudioManager.enDotNetVersion.Net10_0, DatabaseEngine, cbDatabases.SelectedItem?.ToString());
 
-            return CodeGenerator.GenerateDataAccessLayer() && CodeGenerator.GenerateBusinessLayer();
+            return await _CodeGenerator.GenerateDataAccessLayer() && await _CodeGenerator.GenerateBusinessLayer();
         }
 
-        private void btnGenerate_Click(object sender, EventArgs e)
+        private async void btnGenerate_Click(object sender, EventArgs e)
         {
             btnGenerate.Visible = false;
+            Stopwatch watch = new Stopwatch();
+            watch.Start();
 
-            if (GenerateLayers())
+            if (await GenerateLayers())
             {
+                watch.Stop();
                 prGenerationProgress.Visible = false;
 
+                lblGenerationTime.Text = watch.Elapsed.Seconds + " seconds";
+                lblGenerationTimeTitle.Visible = true;
+                lblGenerationTime.Visible = true;
+
                 MessageBox.Show("Layers Generated Successfully!", "Succeeded", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (MessageBox.Show("Do you want to launch generated solution!", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    _CodeGenerator.RunSolution();
             }
+            
             else
             {
                 prGenerationProgress.Visible = false;

@@ -44,6 +44,9 @@
             prGenerationProgress = new Krypton.Toolkit.KryptonProgressBar();
             chkRememberSettings = new CheckBox();
             sfdBusinessLayer = new SaveFileDialog();
+            sqlCommand1 = new Microsoft.Data.SqlClient.SqlCommand();
+            lblGenerationTimeTitle = new Label();
+            lblGenerationTime = new Label();
             SuspendLayout();
             // 
             // cbDatabaseEngines
@@ -212,12 +215,40 @@
             chkRememberSettings.UseVisualStyleBackColor = true;
             chkRememberSettings.Visible = false;
             // 
+            // sqlCommand1
+            // 
+            sqlCommand1.CommandTimeout = 30;
+            sqlCommand1.EnableOptimizedParameterBinding = false;
+            // 
+            // lblGenerationTimeTitle
+            // 
+            lblGenerationTimeTitle.AutoSize = true;
+            lblGenerationTimeTitle.Location = new Point(446, 366);
+            lblGenerationTimeTitle.Name = "lblGenerationTimeTitle";
+            lblGenerationTimeTitle.Size = new Size(275, 31);
+            lblGenerationTimeTitle.TabIndex = 14;
+            lblGenerationTimeTitle.Text = "Total Genration Time :";
+            lblGenerationTimeTitle.Visible = false;
+            // 
+            // lblGenerationTime
+            // 
+            lblGenerationTime.AutoSize = true;
+            lblGenerationTime.ForeColor = Color.FromArgb(192, 255, 255);
+            lblGenerationTime.Location = new Point(726, 366);
+            lblGenerationTime.Name = "lblGenerationTime";
+            lblGenerationTime.Size = new Size(62, 31);
+            lblGenerationTime.TabIndex = 15;
+            lblGenerationTime.Text = "????";
+            lblGenerationTime.Visible = false;
+            // 
             // frmMainScreen
             // 
             AutoScaleDimensions = new SizeF(14F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(30, 30, 30);
             ClientSize = new Size(1473, 789);
+            Controls.Add(lblGenerationTime);
+            Controls.Add(lblGenerationTimeTitle);
             Controls.Add(chkRememberSettings);
             Controls.Add(lblPasswordTitle);
             Controls.Add(lblUserIDTitle);
@@ -261,5 +292,8 @@
         private Krypton.Toolkit.KryptonProgressBar prGenerationProgress;
         private CheckBox chkRememberSettings;
         private SaveFileDialog sfdBusinessLayer;
+        private Microsoft.Data.SqlClient.SqlCommand sqlCommand1;
+        private Label lblGenerationTimeTitle;
+        private Label lblGenerationTime;
     }
 }

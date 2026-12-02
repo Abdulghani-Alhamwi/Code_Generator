@@ -22,7 +22,7 @@ namespace Code_Generator
             //}
         }
 
-        private void btnCreateClassLibraryProject_Click(object sender, EventArgs e)
+        private async void btnCreateClassLibraryProject_Click(object sender, EventArgs e)
         {
             svgSolutionOutPutDirectory.Title = "Choose Data Access class library project name and directory";
 
@@ -31,7 +31,7 @@ namespace Code_Generator
 
             FileInfo NewClassLibrayPathInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
 
-            if (clsVisualStudioManager.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name, clsVisualStudioManager.enDotNetVersion.Net10_0
+            if (await clsVisualStudioManager.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name, clsVisualStudioManager.enDotNetVersion.Net10_0
                 , NewClassLibrayPathInfo.DirectoryName ?? ""))
             {
                 string DataAccessProjectDirectory = Path.Combine(NewClassLibrayPathInfo.DirectoryName ?? "", NewClassLibrayPathInfo.Name);
@@ -39,7 +39,7 @@ namespace Code_Generator
                 if (!clsVisualStudioManager.DeleteClassFromProject("Class1", DataAccessProjectDirectory))
                     return;
 
-                if (clsVisualStudioManager.AddNewClassInsideProject("clsDriverData", DataAccessProjectDirectory))
+                if (await clsVisualStudioManager.AddNewClassInsideProject("clsDriverData", DataAccessProjectDirectory))
                 {
 
                     btnGenerate.BackColor = Color.DarkGreen;
@@ -55,7 +55,7 @@ namespace Code_Generator
 
             NewClassLibrayPathInfo = new FileInfo(svgSolutionOutPutDirectory.FileName);
 
-            if (clsVisualStudioManager.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name, clsVisualStudioManager.enDotNetVersion.Net10_0
+            if (await clsVisualStudioManager.GenerateClassLibraryProject(NewClassLibrayPathInfo.Name, clsVisualStudioManager.enDotNetVersion.Net10_0
                 , NewClassLibrayPathInfo.DirectoryName ?? ""))
             {
                 string BusinessLayerProjectDirectory = Path.Combine(NewClassLibrayPathInfo.DirectoryName ?? "", NewClassLibrayPathInfo.Name);
@@ -63,7 +63,7 @@ namespace Code_Generator
                 if (!clsVisualStudioManager.DeleteClassFromProject("Class1", BusinessLayerProjectDirectory))
                     return;
 
-                if (clsVisualStudioManager.AddNewClassInsideProject("clsDriver", BusinessLayerProjectDirectory))
+                if (await clsVisualStudioManager.AddNewClassInsideProject("clsDriver", BusinessLayerProjectDirectory))
                     this.BackColor = Color.DarkGreen;
 
                 else
@@ -77,10 +77,10 @@ namespace Code_Generator
             if (openFileDialog1.ShowDialog() != DialogResult.OK)
                 return;
 
-            if(clsVisualStudioManager.GenerateCodeInProjectClass(openFileDialog1.FileName,"Hello"))
-            this.BackColor = Color.DarkGreen;
+            if (clsVisualStudioManager.GenerateCodeInProjectClass(openFileDialog1.FileName, "Hello"))
+                this.BackColor = Color.DarkGreen;
 
-                else
+            else
                 this.BackColor = Color.DarkRed;
         }
     }

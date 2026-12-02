@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Code Generator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+037157ebcdc1372f64ea24af37db66fa103f7c9a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a1f9ae121f9f55f25adc28ab29f361b456acbea")]
 [assembly: System.Reflection.AssemblyProductAttribute("Code Generator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Code Generator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -11,6 +11,8 @@ namespace CodeGenerator_Engine
         public enDatabaseEngine DatabaseEngine { get; set; }
         public FileInfo DataAccessLayerPathInfo { get; set; }
         public FileInfo BusinessLayerPathInfo { get; set; }
+        public string SolutionPath { get; set; }
+
         public clsVisualStudioManager.enDotNetVersion Version { get; set; }
 
         public clsCodeGenerationManager(string DataAccessLayerDirectoryPath, string BusinessLayerDirectoryPath, clsVisualStudioManager.enDotNetVersion ProjectsVersion
@@ -19,6 +21,10 @@ namespace CodeGenerator_Engine
             DataAccessLayerPathInfo = new FileInfo(DataAccessLayerDirectoryPath);
             BusinessLayerPathInfo = new FileInfo(BusinessLayerDirectoryPath);
             Version = ProjectsVersion;
+
+            string SolutionName = clsVisualStudioManager.GetAppropriateSolutionName(DataAccessLayerPathInfo.Name);
+            string FilePath = DataAccessLayerPathInfo.FullName;
+            SolutionPath = FilePath.Replace(DataAccessLayerPathInfo.Name, SolutionName) + "\\" +SolutionName + ".slnx";
 
             this.DatabaseEngine = DatabaseEngine;
 
@@ -30,21 +36,26 @@ namespace CodeGenerator_Engine
             clsDataAccessSettings.ConnectionString = $"Server = {Server};Database = {Database};User ID = {UserID};Password = {Password};TrustServerCertificate=True;";
         }
 
-        public bool GenerateDataAccessLayer()
+        public async Task<bool> GenerateDataAccessLayer()
         {
-            if (!clsVisualStudioManager.GenerateClassLibraryProject(DataAccessLayerPathInfo.Name, Version, DataAccessLayerPathInfo.DirectoryName ?? ""))
+            if (!await clsVisualStudioManager.GenerateClassLibraryProject(DataAccessLayerPathInfo.Name, Version, DataAccessLayerPathInfo.DirectoryName ?? ""))
                 return false; 
 
             if (!clsVisualStudioManager.DeleteClassFromProject("Class1", DataAccessLayerPathInfo.FullName))
                 return false;
 
-            if (!_AddClassesInsideDataAccess())
+            string PackageName = (DatabaseEngine == enDatabaseEngine.SQLServer) ? "Microsoft.Data.SqlClient" : "Microsoft.Data.Sqlite";
+
+            await clsVisualStudioManager.InstallPackage(DataAccessLayerPathInfo.FullName, PackageName);    
+
+            if (!await _AddClassesInDataAccessLayer())
                 return false;
+
 
             return true;
         }
 
-        private bool _AddClassesInsideDataAccess()
+        private async Task<bool> _AddClassesInDataAccessLayer()
         {
             DataTable? Tables;
 
@@ -57,7 +68,7 @@ namespace CodeGenerator_Engine
                     {
                         foreach (DataRow row in Tables.Rows)
                         {
-                            if (!clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), DataAccessLayerPathInfo.FullName))
+                            if (!await clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), DataAccessLayerPathInfo.FullName))
                                 return false;
                         }
                         return true;
@@ -73,7 +84,7 @@ namespace CodeGenerator_Engine
                     {
                         foreach (DataRow row in Tables.Rows)
                         {
-                            if (!clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), DataAccessLayerPathInfo.FullName))
+                            if (!await clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), DataAccessLayerPathInfo.FullName))
                                 return false;
                         }
                         return true;
@@ -86,7 +97,7 @@ namespace CodeGenerator_Engine
             return false;
         }
 
-        private bool _AddClassesInsideBusinessLayer()
+        private async Task<bool> _AddClassesInBusinessLayer()
         {
             DataTable? Tables;
 
@@ -99,7 +110,7 @@ namespace CodeGenerator_Engine
                     {
                         foreach (DataRow row in Tables.Rows)
                         {
-                            if (!clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), BusinessLayerPathInfo.FullName))
+                            if (!await clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), BusinessLayerPathInfo.FullName))
                                 return false;
                         }
                         return true;
@@ -115,7 +126,7 @@ namespace CodeGenerator_Engine
                     {
                         foreach (DataRow row in Tables.Rows)
                         {
-                            if (!clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), BusinessLayerPathInfo.FullName))
+                            if (!await clsVisualStudioManager.AddNewClassInsideProject(row["name"].ToString(), BusinessLayerPathInfo.FullName))
                                 return false;
                         }
                         return true;
@@ -128,18 +139,23 @@ namespace CodeGenerator_Engine
             return false;
         }
 
-        public bool GenerateBusinessLayer()
+        public async Task<bool> GenerateBusinessLayer()
         {
-            if (!clsVisualStudioManager.GenerateClassLibraryProject(BusinessLayerPathInfo.Name, Version , BusinessLayerPathInfo.DirectoryName ?? ""))
+            if (!await clsVisualStudioManager.GenerateClassLibraryProject(BusinessLayerPathInfo.Name, Version , BusinessLayerPathInfo.DirectoryName ?? ""))
                 return false;
 
             if (!clsVisualStudioManager.DeleteClassFromProject("Class1", BusinessLayerPathInfo.FullName))
                 return false;
 
-            if (!_AddClassesInsideBusinessLayer())
+            if (!await _AddClassesInBusinessLayer())
                 return false;
 
             return true;
+        }
+
+        public async void RunSolution()
+        {
+            await clsVisualStudioManager.RunSolution(SolutionPath);
         }
     }
 }

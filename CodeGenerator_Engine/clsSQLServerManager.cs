@@ -6,7 +6,6 @@ namespace CodeGenerator_Business
 {
     public class clsSQLServerManager
     {
-
         public static DataTable? GetAllDatabases()
         {
             return clsSQLServerDataAccess.GetAllDatabases();

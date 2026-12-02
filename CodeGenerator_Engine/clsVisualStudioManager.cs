@@ -39,7 +39,7 @@ namespace CodeGenerator_Business
             _ => null
         };
 
-        public static bool CreateSolution(string SolutionName, string OutputDirectory, enSolutionExtension? SolutionExtension)
+        public static async Task<bool> CreateSolution(string SolutionName, string OutputDirectory, enSolutionExtension? SolutionExtension)
         {
             string strSolutionExetntion;
 
@@ -54,13 +54,13 @@ namespace CodeGenerator_Business
 
             if (!string.IsNullOrEmpty(SolutionName.Trim()) && !string.IsNullOrEmpty(OutputDirectory.Trim()))
             {
-                return RunDotNetCommand($"new sln -n \"{SolutionName}\" --format {SolutionExtension}", SolutionPath);
+                return await RunDotNetCommand($"new sln -n \"{SolutionName}\" --format {SolutionExtension}", SolutionPath);
             }
             else
                 return false;
         }
 
-        private static bool CreateClassLibrary(string ClassLibraryName, enDotNetVersion DotNetVersion
+        private static async Task<bool> CreateClassLibrary(string ClassLibraryName, enDotNetVersion DotNetVersion
          , string OutputDirectory)
         {
             if (!string.IsNullOrEmpty(ClassLibraryName.Trim()) && !string.IsNullOrEmpty(OutputDirectory.Trim()))
@@ -70,27 +70,33 @@ namespace CodeGenerator_Business
                 if (TargetedDotNetVersion == null)
                     return false;
 
-                return RunDotNetCommand($"new classlib -n \"{ClassLibraryName}\" -f {TargetedDotNetVersion} -o \"{ClassLibraryName}\"", OutputDirectory);
+                return await RunDotNetCommand($"new classlib -n \"{ClassLibraryName}\" -f {TargetedDotNetVersion} -o \"{ClassLibraryName}\"", OutputDirectory);
             }
             else
                 return false;
         }
 
-        private static bool LinkClassLibraryWithSolution(string ClassLibraryName, enDotNetVersion DotNetVersion, string OutputDirectory, enSolutionExtension? SolutionExtension)
+        public static string GetAppropriateSolutionName(string ProjectName)
         {
-            sbyte SolutionNameLength = (sbyte)ClassLibraryName.IndexOf('_');
+            sbyte SolutionNameLength = (sbyte)ProjectName.IndexOf('_');
 
             if (SolutionNameLength == -1)
-                SolutionNameLength = (sbyte)ClassLibraryName.IndexOf("Data");
+                SolutionNameLength = (sbyte)ProjectName.IndexOf("Data");
 
             if (SolutionNameLength == -1)
-                SolutionNameLength = (sbyte)ClassLibraryName.IndexOf("Business");
+                SolutionNameLength = (sbyte)ProjectName.IndexOf("Business");
 
             if (SolutionNameLength == -1)
-                SolutionNameLength = (sbyte)ClassLibraryName.Length;
+                SolutionNameLength = (sbyte)ProjectName.Length;
 
-            string SolutionName = ClassLibraryName.Substring(0, SolutionNameLength);
+            string SolutionName = ProjectName.Substring(0, SolutionNameLength);
 
+            return SolutionName;
+        }
+
+        private static async Task<bool> LinkClassLibraryWithSolution(string ClassLibraryName, enDotNetVersion DotNetVersion, string OutputDirectory, enSolutionExtension? SolutionExtension)
+        {
+            string SolutionName = GetAppropriateSolutionName(ClassLibraryName);
             string SolutionPath = Path.Combine(OutputDirectory, SolutionName);
 
             if (!Directory.Exists(SolutionPath))
@@ -98,7 +104,7 @@ namespace CodeGenerator_Business
                 if (DotNetVersion == enDotNetVersion.Net10_0)
                     SolutionExtension = enSolutionExtension.slnx;
 
-                if (!CreateSolution(SolutionName, OutputDirectory, SolutionExtension))
+                if (!await CreateSolution(SolutionName, OutputDirectory, SolutionExtension))
                 {
                     return false;
                 }
@@ -106,22 +112,22 @@ namespace CodeGenerator_Business
 
             string ClassLibraryProjectPath = Path.Combine(OutputDirectory, ClassLibraryName, $"{ClassLibraryName}.csproj");
 
-            return RunDotNetCommand($"sln \"{SolutionPath}\" add \"{ClassLibraryProjectPath}\"", SolutionPath);
+            return await RunDotNetCommand($"sln \"{SolutionPath}\" add \"{ClassLibraryProjectPath}\"", SolutionPath);
         }
 
-        public static bool GenerateClassLibraryProject(string ClassLibraryName, enDotNetVersion DotNetVersion
+        public static async Task<bool> GenerateClassLibraryProject(string ClassLibraryName, enDotNetVersion DotNetVersion
             , string OutputDirectory, enSolutionExtension? SolutionExtension = null)
         {
-            if (CreateClassLibrary(ClassLibraryName, DotNetVersion, OutputDirectory))
+            if (await CreateClassLibrary(ClassLibraryName, DotNetVersion, OutputDirectory))
             {
-                return LinkClassLibraryWithSolution(ClassLibraryName, DotNetVersion, OutputDirectory, SolutionExtension);
+                return await LinkClassLibraryWithSolution(ClassLibraryName, DotNetVersion, OutputDirectory, SolutionExtension);
             }
 
             else
                 return false;
         }
 
-        public static bool AddNewClassInsideProject(string NewClassName, string ProjectDirectory)
+        public static async Task<bool> AddNewClassInsideProject(string NewClassName, string ProjectDirectory)
         {
             if (string.IsNullOrEmpty(NewClassName.Trim()) ||
                 string.IsNullOrEmpty(ProjectDirectory.Trim()))
@@ -132,17 +138,17 @@ namespace CodeGenerator_Business
             if (!Directory.Exists(ProjectDirectory))
                 return false;
 
-            return RunDotNetCommand($"new class -n \"{NewClassName.Trim()}\"", ProjectDirectory);
+            return await RunDotNetCommand($"new class -n \"{NewClassName.Trim()}\"", ProjectDirectory);
         }
 
-        public static bool RunDotNetCommand(string Arguments, string WorkingDirectory)
+        public static async Task<bool> RunDotNetCommand(string Arguments, string WorkingDirectory)
         {
             ProcessStartInfo StartInfo = new ProcessStartInfo
             {
                 FileName = "dotnet",
                 Arguments = Arguments,
                 WorkingDirectory = WorkingDirectory,
-
+                
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 WindowStyle = ProcessWindowStyle.Hidden
@@ -155,7 +161,7 @@ namespace CodeGenerator_Business
             if (NewProcess == null)
                 return false;
 
-            NewProcess.WaitForExit();
+            await NewProcess.WaitForExitAsync();
 
             return (NewProcess.ExitCode == 0);
         }
@@ -204,5 +210,58 @@ namespace CodeGenerator_Business
 
             return IsGenerated;
         }
+
+        public static async Task<bool> InstallPackage(string ProjectDirectory, string PackageName)
+        {
+            if (string.IsNullOrWhiteSpace(ProjectDirectory.Trim()) || string.IsNullOrWhiteSpace(PackageName.Trim()))
+                return false;
+
+            if (!Directory.Exists(ProjectDirectory))
+                return false;
+
+            string ProjectFile = Directory.GetFiles(ProjectDirectory, "*.csproj").FirstOrDefault() ?? "";
+
+            if (string.IsNullOrEmpty(ProjectFile))
+                return false;
+
+            return await RunDotNetCommand($"add \"{ProjectFile}\" package {PackageName}", ProjectDirectory);
+        }
+
+        /// <summary>
+        /// This method runs a project but the project directory must contain a .csproj file
+        /// </summary>
+        /// <param name="ProjectDirectory"></param>
+        /// <param name="NoBuild"></param>
+        /// <returns></returns>
+        public static async Task<bool> RunProject(string ProjectDirectory, bool NoBuild = false)
+        {
+            if (string.IsNullOrWhiteSpace(ProjectDirectory.Trim()) || !Directory.Exists(ProjectDirectory))
+                return false;
+
+            string Arguments = NoBuild ? "run --no-build" : "run";
+            return await RunDotNetCommand(Arguments, ProjectDirectory);
+        }
+
+        public static async Task<bool> RunSolution(string SolutionPath)
+        {
+            if (string.IsNullOrWhiteSpace(SolutionPath.Trim()) || !File.Exists(SolutionPath))
+                return false;
+
+            ProcessStartInfo StartInfo = new ProcessStartInfo
+            {
+                FileName = SolutionPath,
+                UseShellExecute = true
+            };
+
+            Process? process = Process.Start(StartInfo);
+
+            if (process == null)
+                return false;
+
+            await process.WaitForExitAsync();
+
+            return (process.ExitCode == 0);
+        }
+
     }
 }

@@ -3,28 +3,35 @@
   "WorkspaceRootPath": "D:\\My Projects\\Code Generator\\Code Generator\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3B03EE0C-568C-25BB-09B6-6C0EFEB6FD21}|..\\CodeGenerator_Engine\\CodeGenerator_Business.csproj|d:\\my projects\\code generator\\codegenerator_engine\\clscodegenerationmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\frmtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:frmtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|D:\\My Projects\\Code Generator\\Code Generator\\frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FC03A11B-BF85-4987-B50D-432244FF9305}|..\\CodeGenerator_DataAcess\\CodeGenerator_DataAccess.csproj|d:\\my projects\\code generator\\codegenerator_dataacess\\clsdataaccesssettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:frmmainscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B03EE0C-568C-25BB-09B6-6C0EFEB6FD21}|..\\CodeGenerator_Engine\\CodeGenerator_Business.csproj|d:\\my projects\\code generator\\codegenerator_engine\\clsvisualstudiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\frmtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:frmtest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\code generator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|solutionrelative:code generator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FC03A11B-BF85-4987-B50D-432244FF9305}|..\\CodeGenerator_DataAcess\\CodeGenerator_DataAccess.csproj|d:\\my projects\\code generator\\codegenerator_dataacess\\clssqlitedataaccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3B03EE0C-568C-25BB-09B6-6C0EFEB6FD21}|..\\CodeGenerator_Engine\\CodeGenerator_Business.csproj|d:\\my projects\\code generator\\codegenerator_engine\\clssqlservermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B03EE0C-568C-25BB-09B6-6C0EFEB6FD21}|..\\CodeGenerator_Engine\\CodeGenerator_Business.csproj|d:\\my projects\\code generator\\codegenerator_engine\\clsvisualstudiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FC03A11B-BF85-4987-B50D-432244FF9305}|..\\CodeGenerator_DataAcess\\CodeGenerator_DataAccess.csproj|d:\\my projects\\code generator\\codegenerator_dataacess\\clsdataaccesssettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{11A2CC50-0482-4310-A2D4-D8442271C4E1}|Code Generator.csproj|d:\\my projects\\code generator\\code generator\\clscryptography.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,7 +45,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 12,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -67,19 +74,18 @@
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "clsSQLServerManager.cs",
-              "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsSQLServerManager.cs",
-              "RelativeDocumentMoniker": "..\\CodeGenerator_Engine\\clsSQLServerManager.cs",
-              "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsSQLServerManager.cs",
-              "RelativeToolTip": "..\\CodeGenerator_Engine\\clsSQLServerManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAcAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T21:33:07.099Z",
-              "EditorCaption": ""
+              "Title": "Code Generator.csproj",
+              "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\Code Generator.csproj",
+              "RelativeDocumentMoniker": "Code Generator.csproj",
+              "ToolTip": "D:\\My Projects\\Code Generator\\Code Generator\\Code Generator.csproj",
+              "RelativeToolTip": "Code Generator.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-30T20:10:42.212Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "clsDataAccessSettings.cs",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_DataAcess\\clsDataAccessSettings.cs",
               "RelativeDocumentMoniker": "..\\CodeGenerator_DataAcess\\clsDataAccessSettings.cs",
@@ -87,12 +93,11 @@
               "RelativeToolTip": "..\\CodeGenerator_DataAcess\\clsDataAccessSettings.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAqwAMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T21:31:40.134Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T21:31:40.134Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "clsCryptography.cs",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\clsCryptography.cs",
               "RelativeDocumentMoniker": "clsCryptography.cs",
@@ -100,64 +105,48 @@
               "RelativeToolTip": "clsCryptography.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAAAswBcAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T21:27:40.691Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T21:27:40.691Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "frmTest.cs",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\frmTest.cs",
               "RelativeDocumentMoniker": "frmTest.cs",
               "ToolTip": "D:\\My Projects\\Code Generator\\Code Generator\\frmTest.cs",
               "RelativeToolTip": "frmTest.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAAACEAAAB2AAAAAAAAAA==",
+              "ViewState": "AgIAAEMAAAAAAAAAAAASwFMAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T21:21:40.588Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T21:21:40.588Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "clsVisualStudioManager.cs",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsVisualStudioManager.cs",
               "RelativeDocumentMoniker": "..\\CodeGenerator_Engine\\clsVisualStudioManager.cs",
               "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsVisualStudioManager.cs",
               "RelativeToolTip": "..\\CodeGenerator_Engine\\clsVisualStudioManager.cs",
-              "ViewState": "AgIAALoAAAAAAAAAAAAkwHsAAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAANAAAAAAAAAAAADgv+IAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T20:56:37.299Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-29T20:56:37.299Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "clsCodeGenerationManager.cs",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsCodeGenerationManager.cs",
               "RelativeDocumentMoniker": "..\\CodeGenerator_Engine\\clsCodeGenerationManager.cs",
-              "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsCodeGenerationManager.cs",
-              "RelativeToolTip": "..\\CodeGenerator_Engine\\clsCodeGenerationManager.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAIwA8AAAAPAAAAAAAAAA==",
+              "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsCodeGenerationManager.cs*",
+              "RelativeToolTip": "..\\CodeGenerator_Engine\\clsCodeGenerationManager.cs*",
+              "ViewState": "AgIAACUAAABoGeJYF2EwwDAAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T20:05:43.327Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "frmMainScreen.cs",
-              "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\frmMainScreen.cs",
-              "RelativeDocumentMoniker": "frmMainScreen.cs",
-              "ToolTip": "D:\\My Projects\\Code Generator\\Code Generator\\frmMainScreen.cs*",
-              "RelativeToolTip": "frmMainScreen.cs*",
-              "ViewState": "AgIAAJ8AAAAAAAAAAAAkwKsAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T20:05:09.531Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "frmMainScreen.cs [Design]",
               "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\frmMainScreen.cs",
               "RelativeDocumentMoniker": "frmMainScreen.cs",
@@ -166,6 +155,43 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T20:04:55.711Z",
               "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmMainScreen.cs",
+              "DocumentMoniker": "D:\\My Projects\\Code Generator\\Code Generator\\frmMainScreen.cs",
+              "RelativeDocumentMoniker": "frmMainScreen.cs",
+              "ToolTip": "D:\\My Projects\\Code Generator\\Code Generator\\frmMainScreen.cs*",
+              "RelativeToolTip": "frmMainScreen.cs*",
+              "ViewState": "AgIAALgAAAAAAAAAAAA2wMMAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T20:05:09.531Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "clsSQLServerManager.cs",
+              "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsSQLServerManager.cs",
+              "RelativeDocumentMoniker": "..\\CodeGenerator_Engine\\clsSQLServerManager.cs",
+              "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_Engine\\clsSQLServerManager.cs",
+              "RelativeToolTip": "..\\CodeGenerator_Engine\\clsSQLServerManager.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAqwAYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:33:07.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "clsSQLiteDataAccess.cs",
+              "DocumentMoniker": "D:\\My Projects\\Code Generator\\CodeGenerator_DataAcess\\clsSQLiteDataAccess.cs",
+              "RelativeDocumentMoniker": "..\\CodeGenerator_DataAcess\\clsSQLiteDataAccess.cs",
+              "ToolTip": "D:\\My Projects\\Code Generator\\CodeGenerator_DataAcess\\clsSQLiteDataAccess.cs",
+              "RelativeToolTip": "..\\CodeGenerator_DataAcess\\clsSQLiteDataAccess.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T18:53:03.087Z"
             }
           ]
         }
